@@ -1,0 +1,752 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#176b45">
+    <meta name="description" content="SkillMap - OJT Preparation and Internship Matching System">
+
+    <title>SkillMap | OJT Preparation System</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ================= LOGIN AND REGISTER ================= -->
+
+    <section id="loginPage" class="auth-page">
+        <div class="auth-card">
+
+            <div class="brand auth-brand">
+                <div class="brand-icon">S</div>
+                <div>
+                    <h1>SkillMap</h1>
+                    <p>OJT Preparation System</p>
+                </div>
+            </div>
+
+            <!-- LOGIN -->
+            <form id="loginForm">
+                <div class="auth-heading">
+                    <h2>Welcome Back!</h2>
+                    <p>Log in to your SkillMap account.</p>
+                </div>
+
+                <label for="username">Username or Email</label>
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter username or email"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <p id="loginError" class="error-message" aria-live="polite"></p>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                    Log In
+                </button>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <button type="button" id="showRegister">Create Account</button>
+                </p>
+            </form>
+
+            <!-- REGISTER -->
+            <form id="registerForm" class="hidden">
+                <div class="auth-heading">
+                    <h2>Create Account</h2>
+                    <p>Register to start preparing for your OJT.</p>
+                </div>
+
+                <label for="registerName">Full Name</label>
+                <input
+                    type="text"
+                    id="registerName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+
+                <label for="registerUsername">Username</label>
+                <input
+                    type="text"
+                    id="registerUsername"
+                    placeholder="Choose a username"
+                    autocomplete="username"
+                    minlength="3"
+                    required
+                >
+
+                <label for="registerEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="registerCourse">Course</label>
+                <input
+                    type="text"
+                    id="registerCourse"
+                    placeholder="Example: BS Information Technology"
+                    required
+                >
+
+                <label for="registerPassword">Password</label>
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Create a password"
+                    minlength="6"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm your password"
+                    minlength="6"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <p id="registerError" class="error-message" aria-live="polite"></p>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                    Create My Account
+                </button>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <button type="button" id="showLogin">Log In</button>
+                </p>
+            </form>
+
+            <p class="auth-note">
+                SkillMap helps students prepare for internship opportunities.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- ================= MAIN APPLICATION ================= -->
+
+    <div id="app" class="app hidden">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand sidebar-brand">
+                <div class="brand-icon">S</div>
+                <div>
+                    <h2>SkillMap</h2>
+                    <p>OJT Preparation</p>
+                </div>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="avatar" id="sidebarAvatar">S</div>
+                <div class="user-details">
+                    <strong id="sidebarUserName">Student</strong>
+                    <span id="sidebarUserRole">Student</span>
+                </div>
+            </div>
+
+            <!-- STUDENT NAVIGATION -->
+            <nav id="studentNav" class="sidebar-nav">
+                <p class="nav-label">STUDENT MENU</p>
+
+                <button class="side-btn active" data-page="dashboard">
+                    <span>▦</span> Dashboard
+                </button>
+
+                <button class="side-btn" data-page="internships">
+                    <span>⌕</span> Find Internships
+                </button>
+
+                <button class="side-btn" data-page="applications">
+                    <span>▤</span> My Applications
+                </button>
+
+                <button class="side-btn" data-page="portfolio">
+                    <span>▣</span> My Portfolio
+                </button>
+
+                <button class="side-btn" data-page="profile">
+                    <span>◉</span> My Profile
+                </button>
+            </nav>
+
+            <!-- ADMIN NAVIGATION -->
+            <nav id="adminNav" class="sidebar-nav hidden">
+                <p class="nav-label">ADMIN MENU</p>
+
+                <button class="side-btn active" data-page="admin">
+                    <span>▦</span> Admin Dashboard
+                </button>
+
+                <button class="side-btn" data-page="manage">
+                    <span>▤</span> Manage Internships
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button id="logoutButton" class="logout-btn">
+                    ⇥ Log Out
+                </button>
+            </div>
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div>
+                    <p class="topbar-subtitle">OJT PREPARATION PLATFORM</p>
+                    <h2 id="pageHeading">Dashboard</h2>
+                </div>
+
+                <div class="topbar-user">
+                    <div class="top-user-details">
+                        <strong id="topUserName">Student</strong>
+                        <span id="topUserRole">Student</span>
+                    </div>
+                    <div class="avatar small-avatar" id="topAvatar">S</div>
+                </div>
+            </header>
+
+
+            <!-- ================= STUDENT DASHBOARD ================= -->
+
+            <section id="dashboard" class="page active">
+
+                <div class="welcome-banner">
+                    <div>
+                        <p class="eyebrow">YOUR OJT JOURNEY STARTS HERE</p>
+                        <h1>Welcome, <span id="welcomeName">Student</span>!</h1>
+                        <p>
+                            Build your skills, explore internship opportunities,
+                            and prepare for your future career.
+                        </p>
+                        <button class="btn btn-white" data-go="internships">
+                            Explore Internships
+                        </button>
+                    </div>
+                    <div class="welcome-symbol">✦</div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Track your OJT preparation progress.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-icon green">◉</div>
+                        <div>
+                            <p>Profile Completion</p>
+                            <h3 id="profileCompletion">0%</h3>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon blue">✧</div>
+                        <div>
+                            <p>My Skills</p>
+                            <h3 id="skillCount">0</h3>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon orange">◎</div>
+                        <div>
+                            <p>Average Skill Match</p>
+                            <h3 id="averageMatch">0%</h3>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon purple">▤</div>
+                        <div>
+                            <p>Applications</p>
+                            <h3 id="applicationCount">0</h3>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="content-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Getting Started</h2>
+                            <p>Follow these steps to prepare for your internship.</p>
+                        </div>
+                    </div>
+
+                    <div class="getting-started">
+                        <div class="step-item">
+                            <span>01</span>
+                            <div>
+                                <h3>Complete Your Profile</h3>
+                                <p>Add your personal and academic information.</p>
+                                <button class="text-btn" data-go="profile">Edit Profile →</button>
+                            </div>
+                        </div>
+
+                        <div class="step-item">
+                            <span>02</span>
+                            <div>
+                                <h3>Add Your Skills</h3>
+                                <p>List your technical and professional skills.</p>
+                                <button class="text-btn" data-go="portfolio">Build Portfolio →</button>
+                            </div>
+                        </div>
+
+                        <div class="step-item">
+                            <span>03</span>
+                            <div>
+                                <h3>Explore Opportunities</h3>
+                                <p>Find internships that match your current skills.</p>
+                                <button class="text-btn" data-go="internships">Find Internships →</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ================= INTERNSHIPS ================= -->
+
+            <section id="internships" class="page hidden">
+
+                <div class="page-intro">
+                    <h1>Find Internship Opportunities</h1>
+                    <p>
+                        Discover sample internship listings and check how well
+                        your skills match their requirements.
+                    </p>
+                </div>
+
+                <div class="filter-panel">
+                    <div class="search-box">
+                        <label for="searchInput">Search</label>
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search title, company, or skill..."
+                        >
+                    </div>
+
+                    <div>
+                        <label for="categoryFilter">Category</label>
+                        <select id="categoryFilter">
+                            <option value="All">All Categories</option>
+                            <option value="IT">IT Support</option>
+                            <option value="Software">Software Development</option>
+                            <option value="Data">Data</option>
+                            <option value="Design">Design</option>
+                            <option value="Marketing">Marketing</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="locationFilter">Location</label>
+                        <select id="locationFilter">
+                            <option value="All Locations">All Locations</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="results-heading">
+                    <h2>Available Listings</h2>
+                    <p><span id="internshipResultCount">0</span> results</p>
+                </div>
+
+                <div id="internshipList" class="internship-grid"></div>
+            </section>
+
+
+            <!-- ================= INTERNSHIP DETAILS ================= -->
+
+            <section id="details" class="page hidden">
+                <button class="back-btn" data-go="internships">← Back to Internships</button>
+
+                <div class="content-card details-card">
+                    <div class="details-header">
+                        <div>
+                            <p class="eyebrow">INTERNSHIP DETAILS</p>
+                            <h1 id="detailTitle">Internship Title</h1>
+                            <p id="detailCompany">Company Name</p>
+                        </div>
+
+                        <div class="detail-match">
+                            <strong id="detailMatch">0%</strong>
+                            <span>Skill Match</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-meta">
+                        <span>📍 <strong id="detailLocation">Location</strong></span>
+                        <span>◷ <strong id="detailDuration">Duration</strong></span>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>About This Internship</h3>
+                        <p id="detailDescription"></p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Required Skills</h3>
+                        <ul id="detailRequirements" class="requirements-list"></ul>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Your Skill Compatibility</h3>
+                        <p id="detailSkillExplanation"></p>
+
+                        <h4 class="success-heading">Skills You Have</h4>
+                        <div id="detailMatchedSkills" class="tag-list"></div>
+
+                        <h4 class="missing-heading">Skills to Develop</h4>
+                        <div id="detailMissingSkills" class="tag-list"></div>
+                    </div>
+
+                    <div class="notice">
+                        This is a demonstration listing. Verify opportunities
+                        directly with employers before applying.
+                    </div>
+
+                    <button id="applyButton" class="btn btn-primary">
+                        Apply for Internship
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- ================= APPLICATIONS ================= -->
+
+            <section id="applications" class="page hidden">
+                <div class="page-intro">
+                    <h1>My Applications</h1>
+                    <p>Track the internship applications saved to your account.</p>
+                </div>
+
+                <div id="applicationList" class="stack-list"></div>
+            </section>
+
+
+            <!-- ================= PORTFOLIO ================= -->
+
+            <section id="portfolio" class="page hidden">
+
+                <div class="page-intro">
+                    <h1>My E-Portfolio</h1>
+                    <p>Showcase your skills, projects, certificates, and achievements.</p>
+                </div>
+
+                <div class="portfolio-profile content-card">
+                    <div class="portfolio-avatar" id="portfolioAvatar">S</div>
+                    <div>
+                        <h2 id="portfolioName">Student Name</h2>
+                        <p id="portfolioCourse">Course</p>
+                        <p id="portfolioEmail">Email</p>
+                    </div>
+                </div>
+
+                <div class="content-card portfolio-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>About Me</h2>
+                            <p id="portfolioAbout">Tell employers about yourself.</p>
+                        </div>
+                        <button class="btn btn-outline" data-modal="about">Edit</button>
+                    </div>
+                </div>
+
+                <div class="content-card portfolio-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>My Skills</h2>
+                            <p>Technical and professional skills.</p>
+                        </div>
+                        <button class="btn btn-primary" data-modal="skill">+ Add Skill</button>
+                    </div>
+                    <div id="portfolioSkills" class="portfolio-list"></div>
+                </div>
+
+                <div class="content-card portfolio-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>My Projects</h2>
+                            <p>Academic and personal projects.</p>
+                        </div>
+                        <button class="btn btn-primary" data-modal="project">+ Add Project</button>
+                    </div>
+                    <div id="portfolioProjects" class="portfolio-list"></div>
+                </div>
+
+                <div class="content-card portfolio-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Certificates</h2>
+                            <p>Training and certificates you have completed.</p>
+                        </div>
+                        <button class="btn btn-primary" data-modal="certificate">+ Add Certificate</button>
+                    </div>
+                    <div id="portfolioCertificates" class="portfolio-list"></div>
+                </div>
+
+                <div class="content-card portfolio-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Achievements</h2>
+                            <p>Your awards and accomplishments.</p>
+                        </div>
+                        <button class="btn btn-primary" data-modal="achievement">+ Add Achievement</button>
+                    </div>
+                    <div id="portfolioAchievements" class="portfolio-list"></div>
+                </div>
+            </section>
+
+
+            <!-- ================= PROFILE ================= -->
+
+            <section id="profile" class="page hidden">
+                <div class="page-intro">
+                    <h1>My Profile</h1>
+                    <p>Update your personal and academic information.</p>
+                </div>
+
+                <div class="content-card form-card">
+                    <form id="profileForm">
+                        <label for="profileName">Full Name</label>
+                        <input type="text" id="profileName" required>
+
+                        <label for="profileEmail">Email Address</label>
+                        <input type="email" id="profileEmail" required>
+
+                        <label for="profileCourse">Course</label>
+                        <input type="text" id="profileCourse" required>
+
+                        <button type="submit" class="btn btn-primary">
+                            Save Changes
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+
+            <!-- ================= ADMIN DASHBOARD ================= -->
+
+            <section id="admin" class="page hidden">
+                <div class="page-intro">
+                    <h1>Administrator Dashboard</h1>
+                    <p>Manage internship listings and review student applications.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-icon green">▤</div>
+                        <div>
+                            <p>Total Internships</p>
+                            <h3 id="adminInternshipCount">0</h3>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon blue">◉</div>
+                        <div>
+                            <p>Registered Students</p>
+                            <h3 id="adminStudentCount">0</h3>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon purple">▦</div>
+                        <div>
+                            <p>Total Applications</p>
+                            <h3 id="adminApplicationCount">0</h3>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="content-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Recent Applications</h2>
+                            <p>Applications submitted by registered students.</p>
+                        </div>
+                    </div>
+
+                    <div id="adminRecentApplications"></div>
+                </div>
+
+                <div class="content-card">
+                    <h2>Internship Management</h2>
+                    <p>Manage the shared internship listings.</p>
+                    <button class="btn btn-primary" data-go="manage">
+                        Manage Internships
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- ================= MANAGE INTERNSHIPS ================= -->
+
+            <section id="manage" class="page hidden">
+                <div class="page-intro page-intro-row">
+                    <div>
+                        <h1>Manage Internships</h1>
+                        <p>Add, edit, and delete internship listings.</p>
+                    </div>
+
+                    <button id="addInternshipButton" class="btn btn-primary">
+                        + Add Internship
+                    </button>
+                </div>
+
+                <div id="manageInternshipList" class="stack-list"></div>
+            </section>
+
+        </main>
+
+
+        <!-- MOBILE NAVIGATION -->
+        <nav class="mobile-nav" id="mobileNav">
+            <button data-page="dashboard">▦<span>Home</span></button>
+            <button data-page="internships">⌕<span>Internships</span></button>
+            <button data-page="applications">▤<span>Applications</span></button>
+            <button data-page="portfolio">▣<span>Portfolio</span></button>
+            <button data-page="profile">◉<span>Profile</span></button>
+        </nav>
+
+    </div>
+
+
+    <!-- ================= PORTFOLIO MODAL ================= -->
+
+    <div id="modal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Information</h2>
+                <button type="button" id="modalCloseButton" class="close-btn">×</button>
+            </div>
+
+            <form id="modalForm">
+                <label id="fieldLabel" for="modalInput">Name</label>
+                <input type="text" id="modalInput" required>
+
+                <div id="levelGroup" class="hidden">
+                    <label for="skillLevel">Skill Level</label>
+                    <select id="skillLevel">
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+                </div>
+
+                <div id="descriptionGroup" class="hidden">
+                    <label for="descriptionInput">Description</label>
+                    <textarea id="descriptionInput" rows="4"
+                        placeholder="Describe your project..."></textarea>
+                </div>
+
+                <p id="errorMessage" class="error-message"></p>
+
+                <div class="modal-actions">
+                    <button type="button" id="modalCancelButton" class="btn btn-outline">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ================= ADMIN INTERNSHIP MODAL ================= -->
+
+    <div id="internshipModal" class="modal-overlay">
+        <div class="modal-box modal-large">
+            <div class="modal-header">
+                <h2 id="internshipModalTitle">Add Internship</h2>
+                <button type="button" id="internshipModalClose" class="close-btn">×</button>
+            </div>
+
+            <form id="internshipForm">
+                <input type="hidden" id="editInternshipId">
+
+                <label for="newInternshipTitle">Internship Title</label>
+                <input type="text" id="newInternshipTitle" required>
+
+                <label for="newInternshipCompany">Company Name</label>
+                <input type="text" id="newInternshipCompany" required>
+
+                <label for="newInternshipCategory">Category</label>
+                <select id="newInternshipCategory" required>
+                    <option value="IT">IT</option>
+                    <option value="Software">Software</option>
+                    <option value="Data">Data</option>
+                    <option value="Design">Design</option>
+                    <option value="Marketing">Marketing</option>
+                </select>
+
+                <label for="newInternshipLocation">Location</label>
+                <select id="newInternshipLocation" required>
+                    <option value="Davao City">Davao City</option>
+                    <option value="Cagayan de Oro">Cagayan de Oro</option>
+                    <option value="General Santos City">General Santos City</option>
+                    <option value="Butuan City">Butuan City</option>
+                    <option value="Iligan City">Iligan City</option>
+                    <option value="Malaybalay City">Malaybalay City</option>
+                    <option value="Zamboanga City">Zamboanga City</option>
+                </select>
+
+                <label for="newInternshipDuration">Duration</label>
+                <input type="text" id="newInternshipDuration"
+                    placeholder="Example: 3-6 Months" required>
+
+                <label for="newInternshipDescription">Description</label>
+                <textarea id="newInternshipDescription" rows="4" required></textarea>
+
+                <label for="newInternshipSkills">Required Skills</label>
+                <input type="text" id="newInternshipSkills"
+                    placeholder="HTML, CSS, JavaScript" required>
+                <small>Separate each skill with a comma.</small>
+
+                <p id="internshipFormError" class="error-message"></p>
+
+                <div class="modal-actions">
+                    <button type="button" id="internshipModalCancel"
+                        class="btn btn-outline">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Internship</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
